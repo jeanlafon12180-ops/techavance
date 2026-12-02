@@ -1,0 +1,20 @@
+---
+const items = [
+  { slug: "apple", label: "Apple", symbol: "⌘", note: "iPhone · Mac · iOS" },
+  { slug: "windows", label: "Windows", symbol: "▦", note: "PC · Windows · Microsoft" },
+  { slug: "ia", label: "Intelligence artificielle", symbol: "✳", note: "ChatGPT · Gemini · IA" },
+];
+const active = Astro.url.pathname.split("/")[2] ?? "";
+---
+<nav class="category-nav" aria-label="Rubriques">
+  <a class:list={["category-pill", !active ? "is-active" : ""]} href="/">Tout voir</a>
+  {items.map((item) => (
+    <a
+      class:list={["category-pill", active === item.slug ? "is-active" : ""]}
+      href={`/categories/${item.slug}/`}
+    >
+      <span class="category-symbol" aria-hidden="true">{item.symbol}</span>
+      <span>{item.label}</span>
+    </a>
+  ))}
+</nav>
