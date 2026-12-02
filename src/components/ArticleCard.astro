@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  article: CollectionEntry<"articles">;
+  variant?: "standard" | "feature";
+}
+
+const { article, variant = "standard" } = Astro.props;
+const categoryNames = {
+  apple: "Apple",
+  windows: "Windows",
+  ia: "Intelligence artificielle",
+};
+const theme = article.data.coverTheme ?? article.data.category;
+const dateLabel = article.data.pubDate.toLocaleDateString("fr-FR", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+<article class:list={["article-card", variant === "feature" && "article-card--feature"]}>
+  <a class="article-card-link" href={`/articles/${article.id}/`}>
+    <div class:list={["story-art", `story-art--${theme}`]}>
+      <span class="art-orbit art-orbit-one" aria-hidden="true"></span>
+      <span class="art-orbit art-orbit-two" aria-hidden="true"></span>
+      <span class="art-label">{categoryNames[article.data.category]}</span>
+      <span class="art-word" aria-hidden="true">
+        {theme === "apple" ? "" : theme === "windows" ? "▦" : "✳"}
+      </span>
+      <span class="art-caption">TECHAVANCE / VEILLE</span>
+    </div>
+
+    <div class="article-card-content">
+      <div class="article-meta">
+        <span class="article-category">{categoryNames[article.data.category]}</span>
+        <time datetime={article.data.pubDate.toISOString()}>{dateLabel}</time>
+      </div>
+      <h3>{article.data.title}</h3>
+      <p>{article.data.description}</p>
+      <span class="read-link">Lire l’article <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+</article>
