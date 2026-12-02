@@ -1,0 +1,103 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ArticleCard from "../components/ArticleCard.astro";
+import CategoryNav from "../components/CategoryNav.astro";
+
+const allArticles = await getCollection(
+  "articles",
+  ({ data }) => data.status === "published",
+);
+const articles = allArticles.sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
+const featuredArticle = articles.find((article) => article.data.featured) ?? articles[0];
+const latestArticles = articles.filter((article) => article.id !== featuredArticle?.id);
+
+const categories = [
+  { slug: "apple", label: "Apple", subtitle: "iPhone, Mac, iOS et nouveautés Apple", symbol: "⌘" },
+  { slug: "windows", label: "Windows", subtitle: "Windows, PC et actualités Microsoft", symbol: "▦" },
+  { slug: "ia", label: "Intelligence artificielle", subtitle: "ChatGPT, Gemini et innovations IA", symbol: "✳" },
+];
+---
+<BaseLayout>
+  <div class="page-shell">
+    <section class="home-intro">
+      <div>
+        <span class="eyebrow">Le média tech indépendant</span>
+        <h1>L’actualité tech,<br /><span class="gradient-text">avec un temps d’avance.</span></h1>
+        <p>Les nouveautés, les analyses et les rumeurs à suivre dans l’univers Apple, Windows et de l’intelligence artificielle.</p>
+      </div>
+      <aside class="intro-aside">
+        <strong>Notre promesse éditoriale</strong>
+        <span>Des faits distingués des rumeurs. Des sources indiquées. Aucune publicité.</span>
+      </aside>
+    </section>
+
+    <CategoryNav />
+
+    {featuredArticle && (
+      <section aria-labelledby="featured-title">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Le choix de la rédaction</span>
+            <h2 id="featured-title">À la une</h2>
+          </div>
+          <span class="text-link">Notre sélection <span aria-hidden="true">✦</span></span>
+        </div>
+        <ArticleCard article={featuredArticle} variant="feature" />
+      </section>
+    )}
+
+    <section class="section-block" aria-labelledby="latest-title">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">À ne pas manquer</span>
+          <h2 id="latest-title">Les derniers articles</h2>
+          <p>Les dernières publications de TechAvance.</p>
+        </div>
+      </div>
+      {latestArticles.length > 0 ? (
+        <div class="article-grid">
+          {latestArticles.map((article) => <ArticleCard article={article} />)}
+        </div>
+      ) : (
+        <div class="empty-state">Les prochains articles arrivent bientôt. Revenez découvrir les nouveautés !</div>
+      )}
+    </section>
+
+    <section class="section-block" aria-labelledby="topics-title">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Explorer</span>
+          <h2 id="topics-title">Nos rubriques</h2>
+        </div>
+      </div>
+      <div class="topic-grid">
+        {categories.map((category) => (
+          <a class="topic-card" href={`/categories/${category.slug}/`}>
+            <span class="topic-symbol" aria-hidden="true">{category.symbol}</span>
+            <span class="topic-title">{category.label}</span>
+            <span class="topic-subtitle">{category.subtitle}</span>
+            <span class="topic-arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .topic-card {
+    position: relative; display: flex; min-height: 170px; flex-direction: column; align-items: flex-start;
+    padding: 22px; overflow: hidden; border: 1px solid var(--border); border-radius: 19px;
+    background: linear-gradient(145deg, rgba(18,30,44,.95), rgba(12,19,29,.95)); transition: 180ms ease;
+  }
+  .topic-card:hover { transform: translateY(-3px); border-color: rgba(102,224,208,.42); }
+  .topic-symbol { color: var(--cyan); font-size: 24px; }
+  .topic-title { margin-top: 12px; font-size: 17px; font-weight: 780; letter-spacing: -.03em; }
+  .topic-subtitle { margin-top: 4px; color: var(--muted); font-size: 11px; }
+  .topic-arrow { position: absolute; top: 20px; right: 20px; color: var(--soft); }
+  @media (max-width: 620px) { .topic-grid { grid-template-columns: 1fr; } .topic-card { min-height: 145px; } }
+</style>
