@@ -1,0 +1,103 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+
+export async function getStaticPaths() {
+  const articles = await getCollection(
+    "articles",
+    ({ data }) => data.status === "published",
+  );
+  return articles.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const categoryNames = {
+  apple: "Apple",
+  windows: "Windows",
+  ia: "Intelligence artificielle",
+};
+const theme = entry.data.coverTheme ?? entry.data.category;
+const dateLabel = entry.data.pubDate.toLocaleDateString("fr-FR", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const readingTime = entry.data.readingTime ?? 5;
+const related = (await getCollection(
+  "articles",
+  ({ data, id }) => data.status === "published" && id !== entry.id && data.category === entry.data.category,
+)).slice(0, 2);
+---
+<BaseLayout title={entry.data.title} description={entry.data.description}>
+  <div class="page-shell">
+    <div class="article-topline">
+      <a href="/">Accueil</a> <span aria-hidden="true">/</span>
+      <a href={`/categories/${entry.data.category}/`}>{categoryNames[entry.data.category]}</a>
+    </div>
+
+    <article>
+      <header class="article-hero">
+        <span class="eyebrow">{categoryNames[entry.data.category]} · {entry.data.tags.join(" · ")}</span>
+        <h1>{entry.data.title}</h1>
+        <p class="article-deck">{entry.data.description}</p>
+        <div class="article-byline">
+          <span>Par <strong>{entry.data.author}</strong></span>
+          <time datetime={entry.data.pubDate.toISOString()}>{dateLabel}</time>
+          <span>{readingTime} min de lecture</span>
+          {entry.data.updatedDate && (
+            <span>
+              Mis à jour le {entry.data.updatedDate.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
+            </span>
+          )}
+        </div>
+      </header>
+
+      <div class="article-cover">
+        <div class:list={["story-art", `story-art--${theme}`]}>
+          <span class="art-orbit art-orbit-one" aria-hidden="true"></span>
+          <span class="art-orbit art-orbit-two" aria-hidden="true"></span>
+          <span class="art-label">{categoryNames[entry.data.category]}</span>
+          <span class="art-word" aria-hidden="true">
+            {theme === "apple" ? "" : theme === "windows" ? "▦" : "✳"}
+          </span>
+          <span class="art-caption">TECHAVANCE / VEILLE</span>
+        </div>
+      </div>
+
+      <div class="article-reading">
+        <Content />
+      </div>
+
+      {entry.data.sources.length > 0 && (
+        <aside class="article-sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">Sources et références</h2>
+          <ul>
+            {entry.data.sources.map((source) => (
+              <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></li>
+            ))}
+          </ul>
+        </aside>
+      )}
+    </article>
+
+    {related.length > 0 && (
+      <section class="related-section" aria-labelledby="related-title">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Continuer la lecture</span>
+            <h2 id="related-title">À lire aussi</h2>
+          </div>
+        </div>
+        <div class="article-grid">
+          {related.map((article) => <ArticleCard article={article} />)}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>
