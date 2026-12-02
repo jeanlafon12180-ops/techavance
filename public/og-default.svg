@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#152a40"/>
+      <stop offset=".58" stop-color="#0b121d"/>
+      <stop offset="1" stop-color="#123d43"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9be8df"/>
+      <stop offset="1" stop-color="#72a8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#090d14"/>
+  <rect x="34" y="34" width="1132" height="562" rx="34" fill="url(#bg)" stroke="#31465e"/>
+  <circle cx="930" cy="300" r="220" fill="none" stroke="#92c8ef" stroke-opacity=".18" stroke-width="2"/>
+  <circle cx="930" cy="300" r="155" fill="none" stroke="#92c8ef" stroke-opacity=".16" stroke-width="2"/>
+  <circle cx="930" cy="300" r="90" fill="none" stroke="#92c8ef" stroke-opacity=".14" stroke-width="2"/>
+  <rect x="100" y="116" width="72" height="72" rx="18" fill="url(#accent)"/>
+  <path d="M119 137h34v9h-12v30h-10v-30h-12z" fill="#07111c"/>
+  <circle cx="157" cy="173" r="5" fill="#d3f36b"/>
+  <text x="100" y="280" fill="#f3f6fb" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="700" letter-spacing="-4">TechAvance</text>
+  <text x="104" y="344" fill="#a9c5df" font-family="Arial, Helvetica, sans-serif" font-size="29">L’actualité tech, avec un temps d’avance.</text>
+  <text x="104" y="490" fill="#75e0d1" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="4">APPLE  /  WINDOWS  /  INTELLIGENCE ARTIFICIELLE</text>
+</svg>
