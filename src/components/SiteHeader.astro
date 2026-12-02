@@ -1,0 +1,37 @@
+---
+const currentPath = Astro.url.pathname;
+const links = [
+  { href: "/", label: "Accueil" },
+  { href: "/categories/apple/", label: "Apple" },
+  { href: "/categories/windows/", label: "Windows" },
+  { href: "/categories/ia/", label: "Intelligence artificielle" },
+];
+---
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="TechAvance, accueil">
+      <span class="brand-mark" aria-hidden="true">T<span>.</span></span>
+      <span class="brand-name">Tech<span>Avance</span></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navigation principale">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            "nav-link",
+            currentPath === link.href ||
+            (link.href !== "/" && currentPath.startsWith(link.href))
+              ? "is-active"
+              : "",
+          ]}
+          aria-current={currentPath === link.href ? "page" : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <a class="header-about" href="/a-propos/">À propos <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
